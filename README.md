@@ -20,6 +20,10 @@ Live CSV source endpoint: `https://parcelpermit.com/api/studies/metro-permits.cs
 - Remote MCP endpoint (Streamable HTTP, read-only): `https://parcelpermit.com/mcp`
 - Companion MIT MCP connector repo: [StoicEnso/parcelpermit-mcp](https://github.com/StoicEnso/parcelpermit-mcp)
 
+## Official Mirrors
+
+- Kaggle (CC BY 4.0): [US Metro Building Permits Dataset (2026)](https://www.kaggle.com/datasets/ihusan00/us-metro-building-permits-dataset-2026)
+
 ## Video Walkthroughs
 
 Channel: [ParcelPermit on YouTube (`@ParcelPermitApp`)](https://www.youtube.com/channel/UCCuKNoPJjGQOBPkbhyMf8uw)
