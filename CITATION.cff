@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "US Metro Building Permits Open-Data Dataset (2026, 18 Metros)"
+message: "If you use this dataset, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "Luli Labs Limited (ParcelPermit)"
+    website: "https://parcelpermit.com"
+    address: "27 Old Gloucester Street"
+    city: "London"
+    post-code: "WC1N 3AX"
+    country: "GB"
+license: CC-BY-4.0
+url: "https://parcelpermit.com/studies/us-metro-building-permits-2026"
+repository-code: "https://github.com/StoicEnso/us-metro-building-permits-dataset"
+date-released: "2026-12-19"
+version: "1.0.0"
