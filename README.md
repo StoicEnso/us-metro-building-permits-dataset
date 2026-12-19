@@ -13,6 +13,13 @@ Live CSV source endpoint: `https://parcelpermit.com/api/studies/metro-permits.cs
 - `432` permits with usable disclosed construction valuation (`> $1`, excluding blank, zero, `$1`, and Austin `$4` placeholder sums)
 - `212` permits without usable disclosed valuation (`0` conflicting valuations in this pull)
 
+## Related Live Guides & Remote MCP
+
+- Municipal API guide: [Municipal Building Permit APIs Across 20 US Metros](https://parcelpermit.com/guides/municipal-building-permit-apis-20-metros)
+- Live MCP & API documentation: [parcelpermit.com/docs](https://parcelpermit.com/docs)
+- Remote MCP endpoint (Streamable HTTP, read-only): `https://parcelpermit.com/mcp`
+- Companion MIT MCP connector repo: [StoicEnso/parcelpermit-mcp](https://github.com/StoicEnso/parcelpermit-mcp)
+
 ## File Inventory
 
 | File | Description |
