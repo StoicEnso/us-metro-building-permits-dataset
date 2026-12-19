@@ -1,12 +1,23 @@
 # US Metro Building Permits Open-Data Dataset (2026)
 
-Normalized 18-metro snapshot of recent municipal building permit filings pulled directly from public U.S. city and county Socrata and ArcGIS FeatureServer APIs on `2026-12-01` UTC (`648` source rows, `644` distinct permits issued `2026-11-05` to `2026-12-01`).
+![18-Metro US Building Permit Valuations](charts/parcelpermit-18-metro-permit-valuations-1200x675.png)
+
+Normalized 18-metro snapshot of recent municipal building permit filings pulled directly from public U.S. city and county Socrata and ArcGIS FeatureServer APIs. This repository ships both the original `2026-12-01` UTC summary (`data/metro-permits.csv`: `648` source rows, `644` distinct permits issued `2026-11-05` to `2026-12-01`) and the expanded `2026-12-19` UTC editorial sample (`data/parcelpermit-2026-us-metros-editorial-sample.csv`: `1,800` fresh filings across `18` metros, `$925.69M` raw disclosed valuation, `email_leaks=0`, `phone_leaks=0`).
 
 Canonical study and interactive charts: [2026 US Metro Building Permit Study](https://parcelpermit.com/studies/us-metro-building-permits-2026)
 
 Live CSV source endpoint: `https://parcelpermit.com/api/studies/metro-permits.csv`
 
-## Sample Totals
+## Sample Totals (`2026-12-19` v1.1.0 Editorial Sample)
+
+- `18` U.S. metros (`100` fresh municipal filings per metro = `1,800` total rows, fetched `2026-12-19T17:01:07+00:00`)
+- `1,287` rows with disclosed construction valuation above `$1` (`$925,688,376.74` raw reported USD)
+- **Fort Worth `9.6x` parent-valuation deduplication note:** Across Fort Worth's `64` valued permits, only `11` unique dollar amounts appeared. Master-project budgets were repeated across child permits (`56` repeated rows totaling `$478,472,052.00`), pushing the naive raw sum to `$482,297,404.00` compared with `$50,201,354.00` in unique-project valuation (`9.6x` inflation from naive `SUM(estimated_cost_usd)`). Always deduplicate child-permit parent valuations by `(metro_slug, rounded_cost, normalized_address_prefix)` before summing city totals.
+- **Missing valuation feeds & placeholder medians:** Dallas (`e7gq-4sah`), Phoenix / Maricopa (`Building_Permits_(view)/FeatureServer/0`), and Washington, DC (`FEEDS/DCRA/FeatureServer/18`) returned `0` rows above `$1` in their 100-row slices. Austin returned `6` rows above `$1` including five `$4.00` placeholder rows and one `$8,000,000` commercial project, yielding a raw median of `$4.00`.
+- **7-tag trade mix:** Commercial Buildout accounted for `73.5%` of disclosed USD (`$680,773,733.44`) on `15.2%` of filings (`273` of `1,800`).
+- **Privacy verification:** Automated scan on both new CSVs confirmed `0` email addresses, `0` phone numbers, and `0` SSNs. Note that verbatim municipal strings in `permit_type_raw` and `work_description` retain upstream city punctuation untouched.
+
+## Baseline Sample Totals (`2026-12-01` v1.0.0 Pull)
 
 - `18` U.S. metros with direct municipal open-data source IDs and URLs in every row
 - `648` raw municipal source rows deduplicated to `644` distinct permits
@@ -18,6 +29,7 @@ Live CSV source endpoint: `https://parcelpermit.com/api/studies/metro-permits.cs
 - Municipal API guide: [Municipal Building Permit APIs Across 20 US Metros](https://parcelpermit.com/guides/municipal-building-permit-apis-20-metros)
 - Live MCP & API documentation: [parcelpermit.com/docs](https://parcelpermit.com/docs)
 - Remote MCP endpoint (Streamable HTTP, read-only): `https://parcelpermit.com/mcp`
+- Google A2A Agent Card (live JSON): `https://parcelpermit.com/.well-known/agent.json`
 - Companion MIT MCP connector repo: [StoicEnso/parcelpermit-mcp](https://github.com/StoicEnso/parcelpermit-mcp)
 
 ## Official Mirrors
@@ -35,9 +47,20 @@ Channel: [ParcelPermit on YouTube (`@ParcelPermitApp`)](https://www.youtube.com/
 
 | File | Description |
 | :- | :- |
-| `data/metro-permits.csv` | 18-metro normalized summary with valuation counts, signal tags, and source URLs |
+| `charts/parcelpermit-18-metro-permit-valuations-1200x675.png` | 18-metro disclosed valuation and Fort Worth deduplication chart (1200x675 PNG) |
+| `data/parcelpermit-2026-us-metros-editorial-sample.csv` | 1,800-row zero-PII editorial sample across 18 US metros (`100` rows per metro, `2026-12-19` UTC) |
+| `data/parcelpermit-2026-us-metros-summary.csv` | 18-metro summary table matching the `2026-12-19` editorial sample (raw totals, medians, categories, trades) |
+| `data/metro-permits.csv` | Original `2026-12-01` 18-metro normalized summary with valuation counts, signal tags, and source URLs |
 | `scripts/analyze.py` | Zero-dependency Python script summarizing permit counts, valuation coverage, and medians |
 | `LICENSE` | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+
+## Schema (`data/parcelpermit-2026-us-metros-editorial-sample.csv`)
+
+Columns: `metro_slug`, `metro`, `permit_number`, `issue_date`, `applied_date`, `status`, `category`, `trade_tag`, `estimated_cost_usd`, `address`, `zip_code`, `permit_type_raw`, `work_description`, `source_platform`, `source_dataset_id`, `official_source_url`, `snapshot_fetched_at_utc`.
+
+## Schema (`data/parcelpermit-2026-us-metros-summary.csv`)
+
+Columns: `metro_slug`, `metro`, `rows`, `first_date`, `last_date`, `rows_with_valuation_gt_1`, `total_reported_usd`, `median_reported_usd`, `top_categories`, `top_trades`, `source_platform`, `source_dataset_id`.
 
 ## Schema (`data/metro-permits.csv`)
 
