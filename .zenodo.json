@@ -1,0 +1,40 @@
+{
+  "title": "US Metro Building Permits Open-Data Dataset (2026, 18 Metros)",
+  "upload_type": "dataset",
+  "description": "<p>Normalized 18-metro snapshot of recent municipal building permit filings pulled directly from public U.S. city and county Socrata and ArcGIS FeatureServer APIs on 2026-12-01 UTC (648 raw municipal source rows deduplicated to 644 distinct permits issued 2026-11-05 to 2026-12-01).</p><p>Coverage: 432 permits with usable disclosed construction valuation (&gt; $1, excluding blank, zero, $1, and Austin $4 placeholder sums), 212 without usable disclosed valuation, and direct municipal source dataset IDs and URLs in every row.</p><p>Canonical study and interactive charts: <a href=\"https://parcelpermit.com/studies/us-metro-building-permits-2026\">2026 US Metro Building Permit Study</a>. Live CSV endpoint: <a href=\"https://parcelpermit.com/api/studies/metro-permits.csv\">metro-permits.csv</a>.</p><p>Maintained by Luli Labs Limited (UK Company No. 16050221). Independent platform, not affiliated with or endorsed by any municipality.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-19",
+  "creators": [
+    {
+      "name": "ParcelPermit (Luli Labs Limited)",
+      "affiliation": "Luli Labs Limited (UK Co. 16050221), London, GB"
+    }
+  ],
+  "keywords": [
+    "building-permits",
+    "construction",
+    "municipal-data",
+    "socrata",
+    "arcgis",
+    "real-estate",
+    "urban-planning",
+    "solar-permits",
+    "roofing",
+    "open-data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://parcelpermit.com/studies/us-metro-building-permits-2026",
+      "relation": "isSupplementTo",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "https://github.com/StoicEnso/us-metro-building-permits-dataset",
+      "relation": "isIdenticalTo",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Upstream municipal open-data feeds remain subject to each city or county portal terms. Sample snapshot for schema and valuation-coverage inspection, not annual citywide volume."
+}
