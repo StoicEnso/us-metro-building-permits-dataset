@@ -1,0 +1,81 @@
+# US Metro Building Permits Open-Data Dataset (2026)
+
+Normalized 18-metro snapshot of recent municipal building permit filings pulled directly from public U.S. city and county Socrata and ArcGIS FeatureServer APIs on `2026-12-01` UTC (`648` source rows, `644` distinct permits issued `2026-11-05` to `2026-12-01`).
+
+Canonical study and interactive charts: [2026 US Metro Building Permit Study](https://parcelpermit.com/studies/us-metro-building-permits-2026)
+
+Live CSV source endpoint: `https://parcelpermit.com/api/studies/metro-permits.csv`
+
+## Sample Totals
+
+- `18` U.S. metros with direct municipal open-data source IDs and URLs in every row
+- `648` raw municipal source rows deduplicated to `644` distinct permits
+- `432` permits with usable disclosed construction valuation (`> $1`, excluding blank, zero, `$1`, and Austin `$4` placeholder sums)
+- `212` permits without usable disclosed valuation (`0` conflicting valuations in this pull)
+
+## File Inventory
+
+| File | Description |
+| :- | :- |
+| `data/metro-permits.csv` | 18-metro normalized summary with valuation counts, signal tags, and source URLs |
+| `scripts/analyze.py` | Zero-dependency Python script summarizing permit counts, valuation coverage, and medians |
+| `LICENSE` | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+
+## Schema (`data/metro-permits.csv`)
+
+| Column | Type | Description |
+| :- | :- | :- |
+| `metro_slug` | string | Stable metro identifier |
+| `metro` | string | City or county metro label |
+| `source_rows` | integer | Raw municipal rows retained in the pull (up to `36` per metro) |
+| `distinct_permits` | integer | Deduplicated permit count within metro and dataset |
+| `first_issue_date` | string (`YYYY-MM-DD`) | Earliest issue date in the metro sample |
+| `last_issue_date` | string (`YYYY-MM-DD`) | Latest issue date in the metro sample |
+| `permits_with_valuation` | integer | Distinct permits with usable disclosed construction value |
+| `permits_without_valuation` | integer | Distinct permits lacking usable valuation |
+| `permits_with_conflicting_valuations` | integer | Permits with conflicting amounts across duplicate rows |
+| `reported_total_usd` | float (nullable) | Sum of disclosed construction values in USD |
+| `reported_median_usd` | float (nullable) | Median disclosed construction value in USD |
+| `valuation_note` | string | Open-data field caveat (for example placeholder values) |
+| `commercial_signals` | integer | Filings matching commercial scope or buildout tags |
+| `residential_signals` | integer | Filings matching residential tags |
+| `solar_signals` | integer | Filings explicitly referencing solar or photovoltaic work (excludes EV-only) |
+| `roofing_signals` | integer | Filings matching roofing scope or tags |
+| `work_categories_with_counts` | string | Pipe-delimited normalized work category counts |
+| `source_dataset_ids` | string | Municipal Socrata 4x4 or ArcGIS FeatureServer identifier |
+| `source_urls` | string | Direct municipal open-data portal endpoint URL(s) |
+| `retrieved_at_utc` | string (ISO-8601) | Retrieval timestamp in UTC |
+
+## Methodology & Open-Data Field Notes
+
+- Pull retained up to `36` recent records per participating metro on `2026-12-01` UTC, prioritizing newer issue dates and records carrying named filing parties and reported valuations.
+- A distinct permit is keyed by permit number within its metro and publishing dataset (multiple address rows can share one permit number, such as in San Francisco).
+- Valuation summaries include declared or estimated construction amounts above `$1`, excluding blanks, zeros, `$1` placeholders, permit fees, and Austin's `$4` entries (each sums four `$1` component placeholders).
+- Sample snapshot intended for inspecting filing structure and open-data field completeness across incompatible Socrata and ArcGIS schemas. It does not represent citywide annual volumes or market shares.
+
+## Quick Start (Python)
+
+```python
+import csv
+
+with open("data/metro-permits.csv", newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+print(len(rows), "metros,", sum(int(r["distinct_permits"]) for r in rows), "distinct permits")
+```
+
+Run the included summary script:
+
+```bash
+python3 scripts/analyze.py
+```
+
+## Citation & License
+
+Licensed under [CC BY 4.0](LICENSE). Upstream municipal open-data feeds remain subject to each city or county portal's terms.
+
+Cite as:
+
+> ParcelPermit (Luli Labs Limited). *2026 US Metro Building Permit Study*. Published Dec 2, 2026. Municipal records retrieved Dec 1, 2026. https://parcelpermit.com/studies/us-metro-building-permits-2026
+
+Maintained by Luli Labs Limited (UK Company No. 16050221). Independent platform, not affiliated with or endorsed by any municipality.
