@@ -27,6 +27,9 @@ Live CSV source endpoint: `https://parcelpermit.com/api/studies/metro-permits.cs
 ## Related Live Guides & Remote MCP
 
 - Municipal API guide: [Municipal Building Permit APIs Across 20 US Metros](https://parcelpermit.com/guides/municipal-building-permit-apis-20-metros)
+- Remote MCP setup guide: [Building Permit Remote MCP Server Guide](https://parcelpermit.com/guides/building-permit-remote-mcp-server)
+- Exclusive metro feeds: [Exclusive Trade Metro Feed](https://parcelpermit.com/exclusive-trade-metro-feed)
+- Commercial trade hubs: [Commercial TI Leads](https://parcelpermit.com/commercial-ti-leads) | [Solar Permit Leads](https://parcelpermit.com/solar-permit-leads) | [Commercial Roofing Permit Leads](https://parcelpermit.com/commercial-roofing-permit-leads)
 - Live MCP & API documentation: [parcelpermit.com/docs](https://parcelpermit.com/docs)
 - Remote MCP endpoint (Streamable HTTP, read-only): `https://parcelpermit.com/mcp`
 - Google A2A Agent Card (live JSON): `https://parcelpermit.com/.well-known/agent.json`
